@@ -1,0 +1,466 @@
+```html id="f9k2sa"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Cormorant Garamond', serif;
+    background:linear-gradient(to bottom,#fcfcfc,#f6f2ea);
+    overflow-x:hidden;
+    color:#13294b;
+}
+
+/* Floating Decorations */
+
+.decor{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.decor span{
+    position:absolute;
+    bottom:-100px;
+    color:#d4af3760;
+    animation:float 15s linear infinite;
+    font-size:25px;
+}
+
+.decor span:nth-child(1){ left:10%; animation-duration:11s; }
+.decor span:nth-child(2){ left:25%; animation-duration:15s; }
+.decor span:nth-child(3){ left:50%; animation-duration:10s; }
+.decor span:nth-child(4){ left:75%; animation-duration:18s; }
+.decor span:nth-child(5){ left:90%; animation-duration:13s; }
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Pages */
+
+.page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    position:relative;
+    z-index:1;
+}
+
+/* Cards */
+
+.card{
+    width:100%;
+    max-width:900px;
+    background:white;
+    border:2px solid #d4af37;
+    border-radius:35px;
+    padding:70px 50px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 15px 50px rgba(0,0,0,0.08);
+}
+
+/* Decorative Corners */
+
+.corner{
+    position:absolute;
+    width:120px;
+    height:120px;
+    border:3px solid #d4af37;
+}
+
+.top-left{
+    top:18px;
+    left:18px;
+    border-right:none;
+    border-bottom:none;
+    border-radius:25px 0 0 0;
+}
+
+.top-right{
+    top:18px;
+    right:18px;
+    border-left:none;
+    border-bottom:none;
+    border-radius:0 25px 0 0;
+}
+
+.bottom-left{
+    bottom:18px;
+    left:18px;
+    border-right:none;
+    border-top:none;
+    border-radius:0 0 0 25px;
+}
+
+.bottom-right{
+    bottom:18px;
+    right:18px;
+    border-left:none;
+    border-top:none;
+    border-radius:0 0 25px 0;
+}
+
+/* Floral Decorations */
+
+.flower{
+    position:absolute;
+    font-size:90px;
+    color:#d4af3720;
+}
+
+.flower1{
+    top:-10px;
+    right:-5px;
+}
+
+.flower2{
+    bottom:-10px;
+    left:-5px;
+    transform:rotate(180deg);
+}
+
+/* Text */
+
+.bismillah{
+    font-size:42px;
+    color:#b9922e;
+    margin-bottom:25px;
+}
+
+.small{
+    letter-spacing:5px;
+    color:#777;
+    font-size:18px;
+}
+
+.main-title{
+    font-size:72px;
+    margin-top:25px;
+    color:#13294b;
+    font-weight:600;
+}
+
+.script{
+    font-family:'Pinyon Script', cursive;
+    font-size:42px;
+    color:#b9922e;
+    margin-top:10px;
+}
+
+.message{
+    margin-top:45px;
+    line-height:2;
+    font-size:27px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:50px;
+    padding:16px 40px;
+    background:#13294b;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:22px;
+    transition:0.4s;
+    border:2px solid #13294b;
+}
+
+.btn:hover{
+    background:white;
+    color:#13294b;
+}
+
+/* Divider */
+
+.divider{
+    width:180px;
+    height:2px;
+    background:#d4af37;
+    margin:40px auto;
+    position:relative;
+}
+
+.divider::before{
+    content:'✦';
+    position:absolute;
+    top:-15px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#d4af37;
+    background:white;
+    padding:0 10px;
+    font-size:22px;
+}
+
+/* Events */
+
+.event{
+    margin:30px 0;
+    padding:30px;
+    border:1px solid #d9c58c;
+    border-radius:25px;
+    background:linear-gradient(to right,#fff,#fcfaf4);
+    transition:0.4s;
+}
+
+.event:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.event h2{
+    font-size:42px;
+    color:#13294b;
+}
+
+.date{
+    margin-top:10px;
+    font-size:24px;
+    color:#b9922e;
+}
+
+.desc{
+    margin-top:15px;
+    font-size:24px;
+    line-height:1.8;
+}
+
+.footer{
+    margin-top:50px;
+    font-size:25px;
+    line-height:1.9;
+}
+
+.signature{
+    margin-top:30px;
+    font-family:'Pinyon Script', cursive;
+    font-size:52px;
+    color:#b9922e;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .card{
+        padding:60px 28px;
+    }
+
+    .main-title{
+        font-size:48px;
+    }
+
+    .message{
+        font-size:22px;
+    }
+
+    .event h2{
+        font-size:34px;
+    }
+
+    .desc{
+        font-size:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="decor">
+    <span>❁</span>
+    <span>✦</span>
+    <span>❁</span>
+    <span>✦</span>
+    <span>❁</span>
+</div>
+
+<!-- PAGE 1 -->
+
+<section class="page">
+
+<div class="card">
+
+<div class="corner top-left"></div>
+<div class="corner top-right"></div>
+<div class="corner bottom-left"></div>
+<div class="corner bottom-right"></div>
+
+<div class="flower flower1">❁</div>
+<div class="flower flower2">❁</div>
+
+<div class="bismillah">
+بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْم
+</div>
+
+<div class="small">
+A SPECIAL MESSAGE
+</div>
+
+<div class="main-title">
+Dear Miss Sobya
+</div>
+
+<div class="script">
+With Love & Respect
+</div>
+
+<div class="message">
+
+Some teachers simply teach lessons,
+but some leave warmth and kindness
+in the hearts of their students forever.
+
+<br><br>
+
+You were always more than just an English teacher to me —
+your guidance, care, and affection
+always felt like that of an elder sister.
+
+<br><br>
+
+Your kindness and support will always remain
+a beautiful memory in my life.
+
+</div>
+
+<a href="#invite" class="btn">
+Open Invitation
+</a>
+
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="invite">
+
+<div class="card">
+
+<div class="corner top-left"></div>
+<div class="corner top-right"></div>
+<div class="corner bottom-left"></div>
+<div class="corner bottom-right"></div>
+
+<div class="flower flower1">✦</div>
+<div class="flower flower2">✦</div>
+
+<div class="small">
+YOU ARE WARMLY INVITED
+</div>
+
+<div class="main-title">
+Wedding Celebration
+</div>
+
+<div class="script">
+My Sister’s Special Day
+</div>
+
+<div class="divider"></div>
+
+<div class="message">
+
+It would truly mean a lot to me and my family
+if you would honor us with your presence
+on the joyful occasion of my sister’s wedding celebrations.
+
+<br><br>
+
+With heartfelt respect and happiness,
+I warmly invite you to celebrate these beautiful moments with us.
+
+</div>
+
+<div class="divider"></div>
+
+<div class="event">
+
+<h2>Mehndi Raat</h2>
+
+<div class="date">
+4 June 2026 • Evening
+</div>
+
+<div class="desc">
+An evening filled with happiness,
+family gatherings, traditions, and beautiful memories.
+</div>
+
+</div>
+
+<div class="event">
+
+<h2>Lunch</h2>
+
+<div class="date">
+5 June 2026 • Afternoon
+</div>
+
+<div class="desc">
+We would be honored to have your presence
+and share this special day with you.
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<div class="footer">
+
+Venue<br>
+Manduna, Pulwama
+
+<br><br>
+
+Your presence would make these moments
+even more special for us.
+
+<div class="signature">
+Asrar & Family
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>
+```
